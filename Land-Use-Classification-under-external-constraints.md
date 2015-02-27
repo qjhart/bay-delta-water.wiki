@@ -1,0 +1,63 @@
+The overall goal of this project is to develop high resolution land cover maps that make use of external constraints to drive the classification.  These external constraints are typically reported acreages of certain land use types that are reported for aggregated areas.  The idea is to make local modifications to the classification methodology so that these external constraints are met. 
+
+For example, if it is reported that tomatoes take up a certain amount of acreage for a particular field, then the High resolution Cropland Data Layer (CDL) will be perturbed so that it's total tomato acreage matches that reported value.  
+
+We will use the CDL as our base high resolution dataset, will investigating other potential bases, or a combination of them.  We anticipate that the two sources for external constraints will be the USDA Agricultural Statistics data, and California's Pesticide Use reports.
+
+We will attempt to preform these perturbations using both GIS and image processing techniques.  The GIS processing will use external features including historical field delineations and ownership boundaries to 
+identify regions that are likely to have homogeneous crop types.  These larger regions will be used to expand and contract the land cover datasets to match our external sources.
+
+The image processing techniques will employ similar ideas, but will also include investigation of the spectral characteristics of the land use classification, to verify that only classes that are close to each other in the spectral will be converted in the task of matching external constraints.
+
+Further combinations of these  techniques, and more sophisticated classification workflows will also be researched.
+
+## Input data sets
+
+The following is an incomplete list of datasets to use for this project.
+
+* NASS Cropland Database Layer (CDL)
+* National Land Cover Databaes (NLCD)
+* Pesticide Use Reporting (PUR)
+* NASS Yearly Inventory (NASS)
+* California Augmented Multisource Landcover Map (CAML2010)
+* Historical California Augmented Multisource Landcover Map (CAML-HIST)
+* DWR Landuse Maps (DWR-LAND)
+* California Parcel Maps (PARCELS)
+* Landsat Imagery (L7 or L8)
+
+# Methodologies
+
+The common method proposed for updates to existing landcover maps --explicitly including the CDL database-- will be to use external landcover tie points to drive the high resolution maps to match total acreage on as reported by these tiepoints. 
+
+The two types of modifications fall broadly into two categories, GIS based, and image processing based.  The GIS based methods use intelligent decisions to modify existing high resolution maps without going back to the original satellite imagery, 
+
+## External Drivers
+
+The two major drivers for determining the external forces used to map the spatial landuse distributions are PUR and NASS.  These two datasets both give independently reported estimates of landuse, both are available at a yearly basis, and both are existing production datasets.  However, both these landcover inputs are at a coarse scale.  Therefore, these data will be used as tie points for the high spatial resolution maps.
+
+### NASS Yearly Inventory (NASS)
+The NASS inventory are aggregations of the USDA Farm service bureau.  NASS provides, at the county
+level, total acres planted and harvested for the agricultural commodities in California.  
+
+### Pesticide Use Reporting (PUR)
+The PUR data is a publicly available dataset of pesticides that are applied on farms within California. This data is made available at the section (1mi^2) level. As with the NASS data, PUR data organized by commodities, and reports total acres for the application.
+
+## GIS Based Crop Modification
+
+This method will attempt to reconcile differences between the CDL and the external data sources on a field by field method.  The first step will be to delineate individual fields using a combination of DWR crop mapping polygons with parcel boundaries.  These larger fields will the be assigned probabilities of belonging to certain land cover types.  This will be done by looking at the underlying CDL data layer with other potential landcover sources.  Then fields will be assigned to each land cover type based on their likelyhood of being in that class.
+
+It is likely that this methodology will be an incomplete solution and will require transition of fields that are from other classes completely.  These transitions will look both at the external constraint acreages as well as some of the image processing results.
+
+## Remote sensing based modifications
+
+The overall goal of the 
+
+* 
+* Verify that PUR and NASS Match
+
+## GIS based crop modifications
+
+* Expand/contract crops based on DWR fields 
+* Expand/contract crops based on Parcels
+
+

@@ -50,14 +50,29 @@ It is likely that this methodology will be an incomplete solution and will requi
 
 ## Remote sensing based modifications
 
-The overall goal of the 
+The remotely sensed modifications will use the underlying Landsat imagery information to more accurately guide the reconciliation of the external constraints with the base datasets. This processing will have a similar set of workflow as the GIS processing, with the added feature that land-cover classes that are similar will be assigned higher probabilities of being re-assigned.  Similar in this context, means pixels where the decision to assign them to one class or another was based on small differences in the metric used for that delineation.
 
-* 
-* Verify that PUR and NASS Match
+It is unknown whether similarity will be based only on the CDL processing algorithm, or if additional classification metrics will be employed. 
 
-## GIS based crop modifications
+# Deliverables 
 
-* Expand/contract crops based on DWR fields 
-* Expand/contract crops based on Parcels
+The following products will be produced for this project.  These will be generated for the Delta Service Area.
+
+* A summary of the external constraints, comparisons between their land use estimates, and discussion about potential sources of error.
+* A pre-modification summary report on the differences between the CDL and external constraints
+* A summary of the statistics of the CDL layer as compared to both DWR field delineations and parcel maps.  An understanding of how parcels may be divided into fields in this context.
+* A GIS based processed reconciliation map of Land Cover types
+* A post-modification summary report on the differences from this map and our external constraints
+* A summary on the image processing methodologies used in the CDL, and how this classification is used to provide similarity metrics between land cover classes.
+* Image processing based similarity index to help in land use swapping to match external constraints
+* Image Processing / GIS processed reconciliation map of Land Cover Types
+* A post-modification summary report on the differences from this map and our external constraints
+* Final report including best practice for reconciliation, and additional proposed modifications
+* Freely available source code repository using github to distribute maps and summaries, and to allow researchers access to the processing steps.
+
+*Note* additional considerations may prompt for modifications to the deliverables as mutually agreed upon.
 
 
+# Timeline 
+
+# Budget 
